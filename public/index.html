@@ -473,6 +473,7 @@ async function startAmbience(){
    actx10.onstatechange=audioState18
    roomGain18=actx10.createGain();roomGain18.connect(actx10.destination)
    lineGain18=actx10.createGain();lineGain18.connect(actx10.destination)
+   for(const key of warm119)clip18(key)
    levels18()
   }catch{}
  }
@@ -2758,7 +2759,7 @@ function pin11(i){
  return '<svg viewBox="0 0 76 76" fill="none" stroke="#142443" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+art[i]+'</svg>'
 }
 
-</script><script src='/phase17.js?v=119-5eddcc20cc'></script><script>
+</script><script src='/phase17.js?v=119-571e1b3e30'></script><script>
 function tick(now){
  if(!manual&&!webBusy){
  if(mode==='home')paintMenu(v.currentTime)

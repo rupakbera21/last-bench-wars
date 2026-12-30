@@ -1,7 +1,7 @@
-const version='lbw-11.9-5eddcc20cc';
+const version='lbw-11.9-571e1b3e30';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
- await cache.addAll(['/','/phase17.js?v=119-5eddcc20cc','/icon192.png','/icon512.png','/app.webmanifest',
+ await cache.addAll(['/','/phase17.js?v=119-571e1b3e30','/icon192.png','/icon512.png','/app.webmanifest',
   '/assets/media4-a9bdddb17.webp','/assets/media3-295fbf479.webp',
   '/assets/boot-5d93151c3e.bin','/assets/actors0-1904536ae.bin','/assets/actors1-3c74c87af.bin',
   '/assets/media1-875cf0cec.ttf','/assets/media2-be39042bf.ttf'])

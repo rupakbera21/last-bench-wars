@@ -1,6 +1,7 @@
 // Round effects use the simulation clock. Artwork and dialogue use a separate clock.
 let voice17=null, bus17, noise17, fan17, beat17, intro17, bookReady17=false
 const clips18=new Map()
+const warm119=new Set(["veer119-3","sen119-names-21","sen119-suspicion-3","sen119-turning-9"])
 const chintu119={"c0": 3.045, "c1": 2.225, "c2": 1.605, "c3": 2.545, "c4": 1.505, "c5": 1.745, "c6": 2.065, "c7": 2.005, "c8": 1.165, "c9": 0.945, "c10": 1.145, "c11": 2.125, "c12": 2.445, "c13": 1.445, "c14": 0.825, "c15": 2.165, "c16": 3.085, "c17": 2.585, "c18": 2.545, "c19": 2.485, "c20": 1.785, "c21": 1.845, "c22": 2.605, "c23": 2.785, "c24": 2.765, "c25": 3.125, "c26": 2.585, "c27": 2.185, "c28": 2.465, "c29": 2.445, "c30": 1.545, "c31": 1.925}
 const monty119={"monty119-0": 0.895, "monty119-1": 1.205, "monty119-2": 1.905, "monty119-3": 2.285, "monty119-4": 2.666, "monty119-5": 2.201}
 const meera119={"meera119-0": 1.52, "meera119-1": 0.965, "meera119-2": 2.165, "meera119-3": 3.194}
@@ -83,9 +84,13 @@ function waitCatch119(g,d,dt){
   if(cue.sound&&voice17===cue.sound){
    if(!cue.sound.started)return true
    const played=cue.sound.node?actx10.currentTime-cue.sound.at119:say.currentTime
-   return played<cast119[cue.key]-.97
+   // Keep the final 1.02 seconds of flight on the playback clock.
+   const duration=cue.sound.node?.buffer.duration||(Number.isFinite(say.duration)?say.duration:cast119[cue.key])
+   d.t=Math.max(0,1.02+played-duration)
+   return d.t<1.02
   }
-  return !cue.sound&&g.clock<cue.until-.97
+  if(!d.hit&&cue.sound?.started)d.t=1.02-dt
+  return !cue.sound&&g.clock<cue.until-1.02
  }
  if(voice17||(!g.sen119?.sound&&g.clock<g.sen119?.until))return true
  if(d.call119){
@@ -105,7 +110,7 @@ function clip18(key){
    return r.arrayBuffer()
   }).then(b=>actx10.decodeAudioData(b)).catch(()=>{clips18.delete(key);return null})
   clips18.set(key,job)
-  if(clips18.size>18)clips18.delete(clips18.keys().next().value)
+  if(clips18.size>18+warm119.size)for(const k of clips18.keys())if(!warm119.has(k)){clips18.delete(k);break}
  }
  return clips18.get(key)
 }
@@ -222,7 +227,7 @@ document.addEventListener('visibilitychange',()=>{
 function studentReply119(g){
  const r=g.reply119
  if(!r)return
- if(g.clock>r.expire||g.duster||g.final){g.reply119=null;return}
+ if(g.duster||g.final||g.result||!g.live){g.reply119=null;return}
  if(voice17||g.hitLine119||g.clock<g.sen119?.until||g.clock<g.chatEnd)return
  g.reply119=null
  talk17(g,...r.args)
@@ -230,7 +235,8 @@ function studentReply119(g){
 function talk17(g,key,line,x=378,y=182,priority=false){
  if(priority&&key?.includes('119-')&&g.live&&!g.final&&!g.duster&&
    (voice17||g.clock<g.sen119?.until||g.clock<g.chatEnd)){
-  g.reply119={args:[key,line,x,y,true],expire:g.clock+3.7}
+  g.reply119={args:[key,line,x,y,true]}
+  if(!silent)clip18(key)
   return
  }
  if(!g.live||g.final||g.duster||voice17||g.hitLine119||g.clock<g.sen119?.until||g.clock<(g.chatEnd??0)||!priority&&g.clock<(g.cool17??0))return

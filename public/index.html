@@ -437,6 +437,7 @@ let title=['चिंटू','चिंटू',t('मेरी डायरी',
 let body=['“ओए, इधर देख! पहले कागज़ ऐसे मोड़।”','“अब रबर को बीच में फँसा। हाँ, ऐसे ही!”','“वो बोर्ड पे गोला दिख रहा है? बस, उसी पे!”']
 let hints=[t('कागज़ पर नीचे स्वाइप करो।','Move down over the paper or swipe down.'),t('मुड़े हुए कागज़ को रबर के बीच तक खींचो।','Drag the folded paper to the middle of the band.'),t('पीछे खींचो, निशाना लगाओ और छोड़ो।','Pull back, aim at the circle and release.')]
 let info=i<2?'<p class=quote>'+body[step]+'</p><div class=guide>'+hints[step]+'</div>':i==2?t('अध्याय १ · पहला बदला','Chapter 1 · Sweet Revenge')+'<p>☆ ☆ ☆</p>':i==3?t('मेन्यू और निर्देश','Menu & guide')+'<button class=item onclick="switchLanguage(1-en);show(3)">'+t('हिंदी → English','English → हिंदी')+'</button><p>'+t('संवाद हमेशा हिंदी में रहेंगे।','All dialogue stays in Hindi.')+'</p>':t('किरदार चुनने की सुविधा पूरे गेम में मिलेगी।','Avatar selection will be available in the full game.')
+if(i===3)info+='<a id="privacyLink" href="/privacy.html'+(en?'':'#hi')+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:.5em;color:#134681;text-underline-offset:.2em">'+t('गोपनीयता नीति','Privacy Policy')+'</a>'
 $('.sheet').innerHTML='<button aria-label="Close" class=x onclick="closeMenu()">×</button><h2>'+title+'</h2>'+info+(i<2?'<button class=item onclick="'+(step<2?'step++;show(0)':'closeMenu()')+'">'+(step<2?t('आगे','Next'):t('मेन्यू','Menu'))+ico(5)+'</button>':'')
 }
 document.onkeydown=e=>{if(e.key==='Escape')closeMenu()};switchLanguage(1)

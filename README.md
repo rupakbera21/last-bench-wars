@@ -1,10 +1,20 @@
 <div align="center">
 
-# Last Bench Wars
+# Last Bench Wars · V11.9
+
+[V11.9 audio, hand animation and test guide](docs/release119.md)
+
+[Meera dialogue timing and triggers](docs/meera119.csv)
+
+[Monty dialogue timing and triggers](docs/monty119.csv)
+
+[Chintu dialogue timing and triggers](docs/chintu119.csv)
+
+[Controls](#how-to-play) · [Balance tests](tests/balance17.py)
 
 **Class VIII B · Four seconds to aim · One teacher watching**
 
-[**Play in your browser**](https://lastbenchwars.vercel.app/) &nbsp; · &nbsp; [Run locally](#run-locally) &nbsp; · &nbsp; [Contribute](CONTRIBUTING.md) &nbsp; · &nbsp; [Report a bug](https://github.com/rupakbera21/last-bench-wars/issues/new)
+[**Play Last Bench Wars**](https://lastbenchwars.vercel.app/) &nbsp; · &nbsp; [Run locally](#run-locally) &nbsp; · &nbsp; [Contribute](CONTRIBUTING.md) &nbsp; · &nbsp; [Report a bug](https://github.com/rupakbera21/last-bench-wars/issues/new)
 
 ![View from the back bench with the elastic drawn and the four-second timer running](docs/aim.jpg)
 
@@ -41,7 +51,7 @@ The band releases after **four seconds**. Aim sets the direction. Distance, drag
 
 ## Run locally
 
-You need Python 3.11 or newer and an internet connection for the first media download. The game itself runs in the browser without a build step.
+Use Python 3.11 or newer. The repository keeps game media separate. Download the verified assets before starting the server. The game itself runs in the browser without a build step.
 
 ```sh
 git clone https://github.com/rupakbera21/last-bench-wars.git
@@ -50,7 +60,7 @@ python fetch_assets.py
 python -m http.server 8152 --bind 127.0.0.1 --directory public
 ```
 
-Open [localhost:8152](http://localhost:8152/). The downloader verifies 81 media files against [media.json](media.json) and skips matching files on subsequent runs. A local 404 for the Vercel Analytics script is expected.
+Open [localhost:8152](http://localhost:8152/). The download script checks each asset against media.json and skips existing matching files. A local 404 for the Vercel Analytics script is expected.
 
 Guest saves live in this browser’s local storage. Clearing site data removes progress. Previously loaded scenes can work offline. New equipment, unseen scenes and streamed audio may still need a connection.
 
@@ -66,6 +76,9 @@ Stop the local server first. The test runner uses port 8152 and a temporary prof
 
 | Test | Coverage |
 | --- | --- |
+| [First tap](tests/unlock18.py) | Sound when autoplay is blocked |
+| [Audio](tests/audio18.py) | Menu and dialogue audio levels, mute, unmute and scene changes |
+| [Fallback](tests/fallback18.py) | Native playback after a failed decode |
 | [First play](tests/first_run.py) | Real-time menu, character selection, tutorial, mission briefing, Hide and Resume |
 | [Equipment](tests/gestures.py) | 24 combinations, wrong-direction input, loading, timed release and a practice hit |
 | [Comic playback](tests/comics.py) | Seven notebook panels, ten three-panel scenes, delayed reveals, replay, skip and automatic continuation |

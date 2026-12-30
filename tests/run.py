@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory() as work:
         time.sleep(.45)
         if server.poll() is not None:
             raise RuntimeError('Port 8152 unavailable')
-        for suite in ['first_run.py','comics.py','gestures.py full','teacher.py','mission.py']:
+        for suite in ['unlock18.py','audio18.py','fallback18.py','first_run.py','comics.py','gestures.py full','teacher.py','mission.py','features17.py','cold17.py','balance17.py','perf17.py']:
             for kind in [[],['touch']]:
                 subprocess.run([sys.executable,*suite.split(),*kind],cwd=work,check=True,timeout=225)
     finally:

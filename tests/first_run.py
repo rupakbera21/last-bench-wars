@@ -32,7 +32,7 @@ else:
 wait("game.done")
 check("game.result==='pass' && guest.training")
 tap("#card button.press:first-child")
-tap("dialog[open] button")
+tap("dialog[open] button:first-of-type")
 tap("#card button.press:first-child")
 wait("game?.level===1 && game.phase==='fold1'")
 tap("#duck")

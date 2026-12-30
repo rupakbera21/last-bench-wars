@@ -16,7 +16,8 @@ def check(expr):
 for i in range(6):
  for j in range(4 if 'full' in sys.argv else 1):
   ev(f"home();trial9=[{i},{6+j}];beginFP('practice')")
-  wait("game?.type==='practice'");step(1.16)
+  wait("game?.type==='practice'&&!!reel10.fine");step(1.16)
+  check("reel10.fine.every(strip=>Object.keys(strip).length===39&&Object.values(strip).every(f=>f.img.naturalWidth))")
   bb=p.locator('#playfield').bounding_box()
   if i<2:
    if j==0:snap('paper'+str(i))
@@ -28,7 +29,7 @@ for i in range(6):
    swipe(690,558,575,558);check("game.phase==='load'")
    swipe(589,550,714,556);check("game.phase==='handling'");step(2.4)
    check("!game.events.some(e=>e[0].startsWith('crease'))")
-  check("game.phase==='tuck'");tap('#doit');step(1.71);check("game.phase==='pull'");tap('#doit');step(1.9);check("game.phase==='aim'")
+  check("game.phase==='tuck'");tap('#doit');step(1.71);check("game.phase==='pull'&&game.reelChoice===reel10.fine");tap('#doit');step(1.9);check("game.phase==='aim'")
   x,y=bb['x']+641*bb['width']/1280,bb['y']+254*bb['height']/720
   if touch:p.touchscreen.tap(x,y)
   else:p.mouse.move(x,y)

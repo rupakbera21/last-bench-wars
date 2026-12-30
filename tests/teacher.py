@@ -1,12 +1,12 @@
 exec(open("webqa.py").read())
 ev('manual=true;guest.avatar=0;guest.training=true;guest.wins=guest.wins2=guest.wins3=1;brief7(1)')
 p.wait_for_timeout(2550);snap('Comic')
-tap('#sequence13 button')
+tap('#sequence13 button:first-of-type')
 for i in [2,3,4]:
- ev(f"brief7({i})");tap('#sequence13 button')
+ ev(f"brief7({i})");tap('#sequence13 button:first-of-type')
 ev('home();hub11()');wait("!!document.querySelector('.period11')")
 for i in range(6):
- ev(f"prep11({i})");log(i,ev("document.querySelector('dialog[open]').textContent"));tap('dialog[open] button')
+ ev(f"prep11({i})");log(i,ev("document.querySelector('dialog[open]').textContent"));tap('dialog[open] button:first-of-type')
 ev("home();beginFP('mission')");wait("game?.active")
 def step(n):ev(f"pump5(game,{n});paint5()")
 # Each target recoils, turns, then settles without triggering a second reaction.

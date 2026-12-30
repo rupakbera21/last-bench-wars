@@ -1,7 +1,10 @@
-const version='lbw-11.3';
+const version='lbw-11.9-5eddcc20cc';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
- await cache.addAll(['/','/icon192.png','/icon512.png','/app.webmanifest'])
+ await cache.addAll(['/','/phase17.js?v=119-5eddcc20cc','/icon192.png','/icon512.png','/app.webmanifest',
+  '/assets/media4-a9bdddb17.webp','/assets/media3-295fbf479.webp',
+  '/assets/boot-5d93151c3e.bin','/assets/actors0-1904536ae.bin','/assets/actors1-3c74c87af.bin',
+  '/assets/media1-875cf0cec.ttf','/assets/media2-be39042bf.ttf'])
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -12,7 +15,8 @@ self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url)
  if(u.origin!==location.origin||r.method!=='GET'||r.headers.has('range'))return
  const nav=r.mode==='navigate'&&['/','/index.html'].includes(u.pathname)
- if(!nav&&!/^\/(assets\/|icon\d+.png|app.webmanifest)/.test(u.pathname))return
+ if(nav)e.waitUntil(caches.delete('lbw-11.9-chintu-monty-meera1'))
+ if(!nav&&!/^\/(assets\/|phase17.js|icon\d+.png|app.webmanifest)/.test(u.pathname))return
  e.respondWith((async()=>{
   const cache=await caches.open(version),key=nav?'/':r
   const saved=await cache.match(key)

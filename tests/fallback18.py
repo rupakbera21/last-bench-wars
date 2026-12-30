@@ -1,0 +1,15 @@
+"""Force the decoded cache to miss and confirm native playback, stop and mute."""
+exec(open('webqa.py').read())
+tap('nav button:nth-child(2)')
+ev("window.oldClip18=clip18;clip18=()=>Promise.resolve(null);guest.avatar=0;guest.training=true;brief7(1)")
+wait("voice17?.fallback&&!say.paused&&say.currentTime>.15")
+check("say.src.endsWith('chintu119-0.mp3')")
+tap('.volume17')
+check('silent&&!voice17&&say.paused')
+tap('.volume17')
+wait('!say.paused&&say.currentTime>.1')
+tap('dialog button:first-of-type')
+check('!voice17&&say.paused')
+log('Native voice fallback passed',errors,failed)
+assert not errors and not failed
+br.close()

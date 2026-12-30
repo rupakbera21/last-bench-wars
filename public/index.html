@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="/app.webmanifest"><title>Last Bench Wars · V11.4 | Class VIII B</title><meta name="theme-color" content="#111e39"><meta name="description" content="A back-bench classroom adventure. Fold, aim and dodge in Class VIII B. Play on mobile or desktop."><link rel="icon" href="/assets/media4-a9bdddb17.webp"><script defer src="/_vercel/insights/script.js"></script>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="/app.webmanifest"><title>Last Bench Wars · V11.5 | Class VIII B</title><meta name="theme-color" content="#111e39"><meta name="description" content="A back-bench classroom adventure. Fold, aim and dodge in Class VIII B. Play on mobile or desktop."><link rel="icon" href="/assets/media4-a9bdddb17.webp"><script defer src="/_vercel/insights/script.js"></script>
 <style>
 @font-face{font-family:P;src:url(/assets/media1-875cf0cec.ttf)}@font-face{font-family:H;src:url(/assets/media2-be39042bf.ttf)}
 *{box-sizing:border-box}body{margin:0;background:#101629;display:grid;place-items:center;height:100dvh;font-family:P,H,sans-serif;color:#122046}main{container-type:inline-size;position:relative;width:min(100vw,177.77778dvh);aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#152443}button{color:inherit;cursor:pointer;font:inherit;border:none;display:flex;align-items:center;justify-content:center;background:none;padding:0;transition:translate .16s,filter .16s}button:hover{translate:0 -.18cqw;filter:brightness(1.08)}button:active{translate:0 .17cqw}button:focus-visible{outline:.22cqw solid #44dcff;outline-offset:.15cqw}svg{width:1.7cqw;height:1.7cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -314,14 +314,6 @@ body{overscroll-behavior:none;touch-action:manipulation;-webkit-touch-callout:no
 #sequence13::backdrop{background:#080e1d}
 #sequence13 header{margin:4.6cqw 5cqw 2.4cqw;font-size:3.65cqw;font-weight:950;letter-spacing:-.09cqw;line-height:1.18}
 #sequence13 header b{display:inline-block;margin-right:2cqw;vertical-align:middle;padding:.56cqw 1.2cqw;font-size:1.6cqw;letter-spacing:.08cqw;color:#11162c;background:#ffda52;transform:rotate(-3deg);box-shadow:.27cqw .3cqw #df542e}
-#sequence13 section{margin:auto;display:flex;gap:.6cqw;width:91%;height:32cqw;border:.54cqw solid #fff5d9;background:#fff5d9;transform:rotate(-1.5deg);box-shadow:0 1cqw #070b19}
-.talk13{position:relative;flex:1;overflow:hidden;animation:slide13 .4s both;background:radial-gradient(#63200c30 19%,transparent 22%) 0 0/.56cqw .56cqw,repeating-conic-gradient(from 22deg at 22% 64%,#fff4 0deg 4deg,transparent 5deg 12deg),linear-gradient(145deg,#ffe07a,#fb6330)}
-.talk13:nth-child(2){animation-delay:1.96s;background-color:#70dce9;background-blend-mode:multiply,screen,luminosity}
-.talk13 img{height:95%;position:absolute;left:-6%;bottom:-8%;animation:zoom13 5.3s both;transform-origin:30% 70%}
-.talk13:nth-child(2) img{left:1%;animation-delay:2s}
-.talk13 strong{position:absolute;right:9%;top:8%;width:51%;font-size:2.05cqw;line-height:1.34;text-align:center;box-sizing:border-box;padding:2.2cqw 1.45cqw;color:#12162b;background:#fffefa;border:.32cqw solid #11142a;border-radius:50%;box-shadow:.3cqw .42cqw;transform:rotate(-4deg);animation:pop13 .32s .32s both}
-.talk13:nth-child(2) strong{right:3%;top:14%;animation-delay:2.25s;transform:rotate(4deg)}
-.talk13 i{position:absolute;bottom:1cqw;right:12%;font-size:1.5cqw;background:#15192e;color:#ffdb65;padding:.38cqw 1.05cqw;text-transform:uppercase;letter-spacing:.1em;font-weight:900}
 #sequence13 button{position:absolute;bottom:2.3cqw;right:4.8cqw;padding:.65cqw 1.6cqw;font-size:1.55cqw;border-radius:2cqw;background:#ffda52;color:#15192e;border:none;font-weight:800;cursor:pointer}
 #sequence13 footer{position:absolute;left:5%;bottom:3.7cqw;width:68%;height:.3cqw;background:#ffffff30}
 #sequence13 footer:before{content:"";display:block;height:100%;background:#ffda52;transform-origin:left;animation:progress13 5.8s linear}
@@ -329,7 +321,56 @@ body{overscroll-behavior:none;touch-action:manipulation;-webkit-touch-callout:no
 @keyframes slide13{from{transform:translateY(105%);opacity:0}}
 @keyframes pop13{from{scale:.2;opacity:0}75%{scale:1.06}}
 @keyframes zoom13{from{transform:scale(.94)}to{transform:scale(1.09)}}
-@media(prefers-reduced-motion:reduce){#sequence13 *{animation:none!important}}
+/* Two shots per row on the illustrated sheets. The full-bleed impact scene
+   uses two tall frames instead. Keep the print proportions on all screens. */
+.cell15{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cell15 img{position:absolute;width:200%;height:200%;max-width:none;max-height:none;object-fit:cover;left:var(--x);top:var(--y);object-position:var(--focus);transform:scale(1.025)}
+.cell15.tall15 img{height:100%}
+#sequence13 header{margin:2.4cqw 3.7cqw 1.8cqw;display:flex;align-items:center;font-style:italic}
+#sequence13 section{position:relative;background:#fff2cf;overflow:hidden;width:94%;height:39cqw;margin:auto;border:.42cqw solid #fff2cf;transform:rotate(-1deg);box-shadow:.45cqw .65cqw #060912}
+#sequence13 article{position:absolute;inset:0 auto 0 0;width:42%;overflow:hidden;background:#101728;clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
+#sequence13 article:nth-child(2){left:35.9%;width:28.2%;clip-path:polygon(24% 0,100% 0,76% 100%,0 100%);--delay:1.85s}
+#sequence13 article:last-child{left:58%;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%);--delay:2.58s}
+#sequence13 article:not(:nth-child(2)) .cell15{bottom:19%}
+#sequence13 article strong{position:absolute;bottom:0;left:0;width:100%;min-height:22%;padding:1cqw 7.2cqw 1cqw 1cqw;display:grid;place-items:center;background:#fffbeb;color:#101628;border-top:.36cqw solid #12111a;font:900 2.12cqw/1.25 H,P,sans-serif;text-align:center;text-wrap:balance}
+#sequence13 article:last-child strong{padding:1cqw 1cqw 1cqw 3cqw}
+#sequence13 article i{position:absolute;left:1cqw;top:1cqw;text-transform:uppercase;font-weight:900;letter-spacing:.07em;color:#151226;background:#ffcf3f;padding:.2cqw .85cqw;box-shadow:.2cqw .25cqw #12101d;transform:skew(-10deg);font-size:1.29cqw}
+#sequence13 article:last-child i{left:auto;right:1cqw}
+#sequence13 section:before{content:'⋯';position:absolute;inset:0;display:grid;place-items:center;font-size:5cqw;background:#132136}
+#sequence13:not(.rolling) article{visibility:hidden}
+#sequence13.rolling article{animation:ink15 .46s cubic-bezier(.17,.8,.3,1) var(--delay,0s) both}
+#sequence13.rolling strong{animation:caption15 .32s ease-out calc(var(--delay,0s) + .33s) both}
+#sequence13.rolling .cell15{animation:push15 4s ease-out var(--delay,0s) both}
+#sequence13.rolling section:before{content:'';background:#14213a}
+#sequence13.rolling footer:before{animation:progress13 6.6s linear both}
+#sequence13:not(.rolling) footer:before{width:0}
+@keyframes ink15{from{translate:4cqw 1.6cqw;opacity:0;scale:1.12}to{translate:0;opacity:1;scale:1}}
+@keyframes caption15{from{translate:0 102%}}
+@keyframes push15{from{scale:1.105}to{scale:1}}
+.story7 .frame7 .cell15{right:55%}
+.story7 .frame7:nth-child(2) .cell15{right:50%}
+.story7 .frame7{overflow:hidden}
+.story7 .frame7 span{left:44%;width:49%;font-size:1.35cqw}
+.story7 .frame7:nth-child(2) span{left:48%}
+#skip{min-width:8cqw;min-height:4cqw;font-size:1.55cqw}
+#stage .panel b{font-size:1.5cqw}
+#stage .panel b.pow{font-size:2.6cqw}
+#stage .panel b.loud{font-size:1.89cqw}
+#stage .panel b.karela{font-size:1.45cqw}
+@media(prefers-reduced-motion:reduce){
+ #sequence13.rolling article,#sequence13.rolling strong{animation-name:fade15!important;animation-duration:.12s!important}
+ #sequence13.rolling .cell15{animation:none!important}
+}
+@keyframes fade15{from{opacity:0}to{opacity:1}}
+#sequence13 article{display:grid;place-items:center}
+.backup15{height:75%;position:absolute;bottom:20%}
+.beat15{color:#ffcf3f;font-size:17cqw;font-style:italic}
+.story7 .cell15 img{bottom:auto}
+.story7 .frame7 .cell15 img{left:var(--x);bottom:auto}
+#blast{background:#ffce37;display:grid;place-items:center;color:#181120;font-size:3cqw;font-weight:950;transform-origin:center}
+#stage .panel:last-child .shot15 .cell15 img{object-position:87% 75%}
+#blast{width:23%;height:17%;right:1%;bottom:1%;font-size:2.15cqw}
+
 </style>
 <div id="loadingWeb" role="status"><img alt="Last Bench Wars" src="/assets/media4-a9bdddb17.webp"><span></span><b id="statusWeb">Opening the classroom…</b><button hidden id="retryWeb">Retry</button></div><main><div id="classroom" class="room" style="pointer-events:none"><img width="100%" height="100%" src="/assets/media3-295fbf479.webp"><canvas id="fans" width="2304" height="330" style="position:absolute;left:0%;top:0%;width:100%;height:25.462962962962962%"></canvas><canvas id="marks" width="610" height="425" style="position:absolute;left:46.875%;top:20.833333333333332%;width:26.475694444444446%;height:32.79320987654321%"></canvas><canvas id="teacher" width="610" height="414" style="position:absolute;left:46.875%;top:20.833333333333332%;width:26.475694444444446%;height:31.944444444444443%"></canvas><canvas id="others" width="2304" height="464" style="position:absolute;left:0%;top:27.469135802469133%;width:100%;height:35.80246913580247%"></canvas><canvas id="boy1" width="390" height="410" style="position:absolute;left:39.0625%;top:29.78395061728395%;width:16.927083333333336%;height:31.6358024691358%"></canvas><canvas id="girl1" width="390" height="410" style="position:absolute;left:47.74305555555556%;top:29.78395061728395%;width:16.927083333333336%;height:31.6358024691358%"></canvas><canvas id="ch" width="660" height="840" style="position:absolute;left:18.229166666666668%;top:16.203703703703702%;width:28.645833333333336%;height:64.81481481481481%"></canvas></div>
 <audio id="amb" loop src="/assets/media1-24dd84594.mp3"></audio><audio id="leaf" src="/assets/media2-d1ee3a559.mp3"></audio><audio id="say" preload="none" src="/assets/media3-4375a8155.mp3"></audio><audio id="teach" preload="none" src="/assets/media3-4375a8155.mp3"></audio>
@@ -555,6 +596,7 @@ function gotoMode(m){
  if(m==='home')play(v);else {v.pause();el('chat').hidden=true}
 }
 function intro(){
+ printBook15()
  warm14('acting')
  for(let key of ['aim','l0','r0'])getWeb(key).catch(()=>{})
  closeMenu();gotoMode('story');el('skip').textContent=t('आगे ›','Skip ›')
@@ -568,8 +610,9 @@ function book(u){
  $('.leftpage').style.transform='rotateY('+(180*(1-angle))+'deg)';$('.leftpage').style.backfaceVisibility='hidden'
  el('pages').style.opacity=clamp(u*7)
  panels.forEach((a,i)=>{
- let f=time-art[i][10],k=clamp(f/.36),b=a.querySelector('b'),p=a.querySelector('.pic')
- a.style.opacity=clamp(f*9);a.style.transform='scale('+(.8+.2*k+.08*Math.sin(Math.PI*k))+')'
+ let f=time-art[i][10],k=clamp(f/.36),b=a.querySelector('b'),p=a.querySelector('.cell15')
+ if(p&&!calm15.matches)p.style.scale=1+.085*(1-ease(f/2.4))
+ a.style.opacity=clamp(f*9);a.style.transform=calm15.matches?'none':'scale('+(.8+.2*k+.08*Math.sin(Math.PI*k))+')'
  b.style.opacity=clamp((time-art[i][11])*9)
  b.style.scale=.58+.42*ease((time-art[i][11])/.15)
  })
@@ -1647,6 +1690,7 @@ const detail8=i=>t([
  'Add 4 seconds before Sir’s next check starts.','Preview the path and first contact of your next shot.','Get one shot back on your next miss or repeat.'
 ])[i]
 function roster7(start=false){
+ if(start&&!guest.training)warmBook15()
  if(start)warm14(...kit14(guest.training?guest.kit9:[0,6]))
  newRun7=start;chosen7=Math.max(0,guest.avatar)
  const items=pals7.map((n,i)=>'<button class="pupil7 tone'+i+'" onclick="choose7('+i+')"><div class=photo7>'+portrait7(n)+'</div><b>'+person7(i)+'</b></button>').join('')
@@ -1724,13 +1768,44 @@ show=i=>{
  $('.sheet').className='sheet';menuBase7(i)
 }
 let restore13=false
-function comic13(k,title,lines){
- const d=document.createElement('dialog')
- d.id='sequence13'
- d.innerHTML='<header><b>'+k+'</b>'+title+'</header><section>'+lines.map(([n,line])=>'<article class="talk13">'+portrait7(n)+'<strong>'+line+'</strong><i>'+n+'</i></article>').join('')+'</section><footer></footer><button>'+t('आगे','Continue')+'  ➜</button>'
+// Sheet letter + quadrant, in reading order. H is the original split panorama.
+const sheets15={"I": "/assets/comic15-b715-fe257acc1.webp", "H": "/assets/comic15-8c20-325512a43.webp", "P": "/assets/comic15-6e64-721f26467.webp", "M": "/assets/comic15-56c1-91066ee77.webp", "S": "/assets/comic15-bdfe-285ffcd53.webp", "L": "/assets/comic15-b1b6-87fd08c49.webp"}
+const chapters15=[null,['H0','P0','H1'],['M0','P1','M1'],['M2','P3','M3'],['L3','P3','S0'],
+ ['I0','P0','S1'],['I1','P1','S2'],['H0','P0','S3'],['I2','P2','L0'],['I1','P1','L1'],['I0','P0','L2']]
+function cell15(id){
+ const [key,q]=id,x=q%2,y=q>>1,tall=key==='H'
+ return '<div class="cell15 '+(tall?'tall15':'')+'" style="--x:'+(-100*x)+'%;--y:'+(-100*y)+'%;--focus:'+(25+50*x)+'% '+(tall?50:25+50*y)+'%"><img alt="" src="'+sheets15[key]+'"></div>'
+}
+function warmBook15(){
+ if(!navigator.connection?.saveData)for(const key of ['I','H','P']){
+  const img=new Image();img.fetchPriority='low';img.src=sheets15[key]
+ }
+}
+function comic13(k,title,lines,chapter){
+ const d=document.createElement('dialog'),frames=chapters15[chapter]
+ d.id='sequence13';d.setAttribute('aria-label',k+' · '+title)
+ d.innerHTML='<header><b>'+k+'</b>'+title+'</header><section>'+frames.map((id,i)=>{
+  const [n,line]=lines[i/2]||[]
+  return '<article>'+cell15(id)+(n?'<strong lang="hi">'+line+'</strong><i>'+n+'</i>':'')+'</article>'
+ }).join('')+'</section><footer></footer><button>'+t('आगे','Continue')+'  ➜</button>'
  document.body.append(d);d.showModal()
- const timer=setTimeout(()=>d.close(),5800)
- d.onclose=()=>{clearTimeout(timer);d.remove()}
+ let timer,limit
+ function roll(){
+  if(!d.open||d.classList.contains('rolling'))return
+  clearTimeout(limit)
+  d.classList.add('rolling')
+  leaf.currentTime=0;play(leaf)
+  timer=setTimeout(()=>d.close(),6600)
+ }
+ limit=setTimeout(roll,3800)
+ Promise.all([...d.querySelectorAll('img')].map(async(img,i)=>{
+  try{await img.decode()}catch{
+   const name=lines[i/2]?.[0]
+   if(name)img.parentElement.outerHTML=portrait7(name,'backup15')
+   else img.parentElement.outerHTML='<b class="beat15">!</b>'
+  }
+ })).then(roll)
+ d.onclose=()=>{clearTimeout(timer);clearTimeout(limit);d.remove()}
  d.querySelector('button').onclick=()=>d.close()
  d.onkeydown=e=>e.stopPropagation()
 }
@@ -1751,12 +1826,12 @@ function brief7(i){
  c.setTransform(cv.width/1280,0,0,cv.height/720,0,0)
  if(ready5)scene5(Object.assign(makeRound(true,guest.rep),{avatar:guest.avatar}))
  else{c.fillStyle=navy;c.fillRect(0,0,1280,720)}
- let story=tales7[i].map(([n,s])=>'<div class=frame7>'+portrait7(n==='Zoya'&&guest.avatar===2?'Tara':n)+'<span>'+s+'</span></div>').join('')
+ let story=tales7[i].map(([n,s],j)=>'<div class=frame7>'+cell15(chapters15[i][j*2])+'<span lang=hi>'+s+'</span></div>').join('')
  let hints=t(['','मोंटी और मीरा को एक-एक बार मारो। सर मुड़ें तो छुपाओ। पर्ची आए तो स्पेस या बचो दबाओ।','पहले कबीर और वीर, फिर मोंटी या मीरा। दूर की बेंच के लिए गोले के ऊपर लगाओ।','टिफ़िन ढूँढो! चारों बच्चों को दिखाए गए क्रम में निशाना लगाओ। हर बार क्रम बदल सकता है।','पहले मीरा और वीर। फिर सर जब बोर्ड पर लिख रहे हों तब उनके गोले पर ऊपर की ओर निशाना लगाओ। सामने देखा तो डस्टर!'],['','Hit Monty and Meera. Hide when Sir turns. Dodge paper with Space or the Dodge button.','Hit Kabir and Veer, then Monty or Meera. Aim at the top of the ring for long shots.','Find the missing tiffin. Tag all four classmates in the marked order. The order can change each round.','Tag Meera and Veer. Then aim at the top of Sir’s ring while he writes. A shot when he’s watching earns a duster!'])[i]
  report.hidden=false;el('card').className='brief7'
  el('card').innerHTML='<strong>'+t('मिशन','MISSION')+'   0'+i+'</strong><h1>'+titles7(i)+'</h1><div class=story7>'+story+'</div><p>'+hints+'</p><button class=gearline9 onclick="open9('+i+')">'+icon9(guest.kit9[0])+names9(guest.kit9[0])+' + '+names9(guest.kit9[1])+'<b>'+t('बदलो ›','Change ›')+'</b></button><div class=boostrow7></div><div id=cost7></div><div class=row5><button class=press onclick="start7()">'+t('मिशन खेलो','Play Mission')+'</button><button class="press pale" onclick="toBook7()">'+t('डायरी','Diary')+'</button></div>'
  boost7(0)
- const replay=()=>comic13(t('मिशन','MISSION')+' 0'+i,titles7(i),tales7[i])
+ const replay=()=>comic13(t('मिशन','MISSION')+' 0'+i,titles7(i),tales7[i],i)
  const strip=$('.story7');strip.onclick=replay;strip.tabIndex=0;strip.role='button';strip.title=t('फिर देखो','Replay comic')
  strip.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();replay()}}
  if(!restore13)replay()
@@ -2436,8 +2511,11 @@ function prep11(p){
  image11($('.wide11'),p?pool['env'+p]:room)
  const play=()=>comic13('0'+(p+1)+'  /  '+period11(p),place11(p),[['Chintu',whispers11[k]],[
  ['Monty','Kabir','Veer','Zoya','Sen','Monty'][p],
- ['इस बार पीछे भी आँखें हैं मेरी!','चुप! मैम इधर ही आ रही हैं।','स्क्रीन में सब दिख रहा है, भाई!','टिफ़िन पहले, बदला बाद में!','एक आवाज़ और… सबकी कॉपी चेक!','छुट्टी की घंटी तक खेलेंगे!'][p]]])
- $('.wide11').onclick=play;if(!restore13)play()
+ ['इस बार पीछे भी आँखें हैं मेरी!','चुप! मैम इधर ही आ रही हैं।','स्क्रीन में सब दिख रहा है, भाई!','टिफ़िन पहले, बदला बाद में!','एक आवाज़ और… सबकी कॉपी चेक!','छुट्टी की घंटी तक खेलेंगे!'][p]]],5+p)
+ const banner=$('.wide11')
+ banner.tabIndex=0;banner.role='button';banner.title=t('फिर देखो','Replay comic')
+ banner.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();play()}}
+ banner.onclick=play;if(!restore13)play()
 }
 function export11(){
  let data={version:11,guest},a=document.createElement('a')
@@ -2500,27 +2578,33 @@ function tick(now){
 }
 requestAnimationFrame(tick)
 
+// Cue times stay in the original Chintu narration timebase.
 const art=[
-['0 0,65% 0,72% 46%,0 57%','left top','-19%','0','109%','58%','ए, इधर<br>सुन!','3%','4%','',.05,.2],
-['67% 0,100% 0,100% 42%,74% 45.8%','left top','48%','0','88%','47%','श्श्श…','74%','32%','pow loud',2.42,2.7],
-['0 58.8%,100% 43.7%,100% 100%,0 100%','right top','0','42%','101%','58%','टिफ़िन में<br>क्या लाया है?','29%','59%','',5.48,8.16],
-['0 0,100% 0,100% 16%,0 29%','right top','0','-8%','101%','45%','सन्न्न!','5%','7%','pow',9.82,9.99],
-['0 30.5%,40% 25.5%,31% 100%,0 100%','left bottom','-39%','24%','106%','77%','फटाक!','3%','72%','pow',10.76,12.85],
-['42% 25.2%,100% 17.6%,100% 46%,39% 43%','left bottom','30%','11%','76%','41%','?!','79%','29%','pow',13.3,13.52],
-['38.7% 44.7%,100% 47.7%,100% 100%,33% 100%','right bottom','22%','44%','89%','57%','करेले की<br>सब्ज़ी!','53%','85%','karela',14.94,15.44]]
-for(let [j,page] of [...document.querySelectorAll('.page')].entries()){
- let ink=document.createElement('div');ink.className='ink';page.append(ink)
- for(let a of page.querySelectorAll('.panel'))a.remove()
- for(let [i,[cut,pos,l,y,w,h,cap,bx,by,kind]] of art.entries()){
- if((i<3?0:1)!==j)continue
- let a=document.createElement('div');a.className='panel'
- a.style.setProperty('--cut',cut);a.style.setProperty('--origin',bx+' '+by)
- a.innerHTML='<div class=print><div class="pic '+([1,3,5].includes(i)?'second':'first')+'" style="background-position:'+pos+';left:'+l+';top:'+y+';width:'+w+';height:'+h+'"></div></div><b class="'+kind+'" style="left:'+bx+';top:'+by+'">'+cap+'</b>'
- ink.append(a)
+ ['0 0,64% 0,57% 47%,0 54%','I0',0,0,64,54,'ए, इधर सुन!',3,4,'',.05,.2],
+ ['66% 0,100% 0,100% 42%,59% 47%','I1',59,0,41,47,'श्श्श…',68,32,'pow loud',2.42,2.7],
+ ['0 56%,100% 44%,100% 100%,0 100%','I2',0,44,100,56,'टिफ़िन में क्या लाया है?',26,86,'',5.48,8.16],
+ ['0 0,100% 0,100% 24%,0 33%','P0',0,0,100,33,'सन्न्न!',6,6,'pow',9.82,9.99],
+ ['0 35%,44% 31%,36% 100%,0 100%','H1',0,31,44,69,'फटाक!',4,75,'pow',10.76,12.85],
+ ['46% 30.8%,100% 26%,100% 52%,43% 55%','I1',43,26,57,29,'?!',46,35,'pow',13.3,13.52],
+ ['43% 57%,100% 54%,100% 100%,38% 100%','I3',38,54,62,46,'करेले की सब्ज़ी!',48,85,'karela',14.94,15.44]]
+const calm15=matchMedia('(prefers-reduced-motion: reduce)')
+function printBook15(){
+ if(el('blast'))return
+ for(const [j,page] of [...document.querySelectorAll('.page')].entries()){
+  let ink=document.createElement('div');ink.className='ink';page.append(ink)
+  for(let a of page.querySelectorAll('.panel'))a.remove()
+  for(let [i,[cut,id,l,y,w,h,cap,bx,by,kind]] of art.entries()){
+   if((i<3?0:1)!==j)continue
+   let a=document.createElement('div');a.className='panel'
+   a.style.setProperty('--cut',cut);a.style.setProperty('--origin',bx+'% '+by+'%')
+   a.innerHTML='<div class=print><div class=shot15 style="position:absolute;overflow:hidden;left:'+l+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%">'+cell15(id)+'</div></div><b class="'+kind+'" style="left:'+bx+'%;top:'+by+'%">'+cap+'</b>'
+   ink.append(a)
+   a.querySelector('img').onerror=e=>e.target.parentElement.outerHTML=portrait7([2,4,6].includes(i)?'Monty':'Chintu','backup15')
+  }
+  if(!j)ink.insertAdjacentHTML('beforeend','<div id=blast lang=hi>छी!</div>')
  }
- if(!j)ink.insertAdjacentHTML('beforeend','<div id=blast><div class="pic second"></div></div>')
+ panels.splice(0,panels.length,...document.querySelectorAll('.panel'))
 }
-panels.splice(0,panels.length,...document.querySelectorAll('.panel'))
 </script></html>
 
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(console.warn)</script>

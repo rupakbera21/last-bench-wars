@@ -14,6 +14,8 @@ Someone took Chintu’s tiffin. From the back row, you have a few sheets of note
 
 Last Bench Wars is a single-player browser game set in an Indian classroom. Play in landscape on a phone or use a mouse and keyboard. Menus and instructions switch between English and Hindi. The characters speak Hindi.
 
+Chintu opens his spiral notebook to tell the story. Each of the four missions and six School Life periods has a three-panel prologue. Select the illustrated strip or location on the briefing screen to replay it. Comic sheets load on demand, so the main menu can open before the illustrations download.
+
 | A missing lunchbox | A last-second shot |
 | --- | --- |
 | ![Chintu and Monty in the opening comic of Back Bench](docs/comic.jpg) | ![The cinematic camera tracks a folded paper shot across the classroom](docs/flight.jpg) |
@@ -48,7 +50,7 @@ python fetch_assets.py
 python -m http.server 8152 --bind 127.0.0.1 --directory public
 ```
 
-Open [localhost:8152](http://localhost:8152/). The downloader verifies 75 media files against [media.json](media.json) and skips matching files on subsequent runs. A local 404 for the Vercel Analytics script is expected.
+Open [localhost:8152](http://localhost:8152/). The downloader verifies 81 media files against [media.json](media.json) and skips matching files on subsequent runs. A local 404 for the Vercel Analytics script is expected.
 
 Guest saves live in this browser’s local storage. Clearing site data removes progress. Previously loaded scenes can work offline. New equipment, unseen scenes and streamed audio may still need a connection.
 
@@ -66,6 +68,7 @@ Stop the local server first. The test runner uses port 8152 and a temporary prof
 | --- | --- |
 | [First play](tests/first_run.py) | Real-time menu, character selection, tutorial, mission briefing, Hide and Resume |
 | [Equipment](tests/gestures.py) | 24 combinations, wrong-direction input, loading, timed release and a practice hit |
+| [Comic playback](tests/comics.py) | Seven notebook panels, ten three-panel scenes, delayed reveals, replay, skip and automatic continuation |
 | [Teacher](tests/teacher.py) | Monty and Meera reactions, mission comics, suspicion hold and decay, duster, reputation penalty and retry |
 | [Progress](tests/mission.py) | Mission win, saved progress and offline Practice after caching |
 

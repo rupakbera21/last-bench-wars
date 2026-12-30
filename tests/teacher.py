@@ -9,6 +9,19 @@ for i in range(6):
  ev(f"prep11({i})");log(i,ev("document.querySelector('dialog[open]').textContent"));tap('dialog[open] button')
 ev("home();beginFP('mission')");wait("game?.active")
 def step(n):ev(f"pump5(game,{n});paint5()")
+# Each target recoils, turns, then settles without triggering a second reaction.
+for target,x in enumerate((599,736)):
+ ev(f"beginFP('mission');game.next=999;game.random=()=>.998;game.phase='aim';game.aim=[{x},312];fire5(game)")
+ step(ev("game.path.duration+.39"))
+ check(f"game.contact==={target} && pool.react{target}.naturalWidth===1774")
+ check(f"turn14(game,{target},.05,false,false)===0")
+ step(.35)
+ check(f"turn14(game,{target},.36,false,false)>0 && turn14(game,{target},.36,false,false)<1")
+ step(.46)
+ check(f"turn14(game,{target},.8,false,false)===1 && game.reactions[{1-target}]<0")
+ step(1.4)
+ check(f"turn14(game,{target},2.2,false,false)===0")
+ev("beginFP('mission')")
 def shoot():
  ev("game.next=999;game.phase='aim';game.aim=[770,203];fire5(game)");step(.95)
  log(ev('[game.path.hit,game.phase,game.sus,game.clock]'))

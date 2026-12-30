@@ -48,7 +48,7 @@ python fetch_assets.py
 python -m http.server 8152 --bind 127.0.0.1 --directory public
 ```
 
-Open [localhost:8152](http://localhost:8152/). The downloader verifies 72 media files against [media.json](media.json) and skips matching files on subsequent runs. A local 404 for the Vercel Analytics script is expected.
+Open [localhost:8152](http://localhost:8152/). The downloader verifies 75 media files against [media.json](media.json) and skips matching files on subsequent runs. A local 404 for the Vercel Analytics script is expected.
 
 Guest saves live in this browser’s local storage. Clearing site data removes progress. Previously loaded scenes can work offline. New equipment, unseen scenes and streamed audio may still need a connection.
 
@@ -66,7 +66,7 @@ Stop the local server first. The test runner uses port 8152 and a temporary prof
 | --- | --- |
 | [First play](tests/first_run.py) | Real-time menu, character selection, tutorial, mission briefing, Hide and Resume |
 | [Equipment](tests/gestures.py) | 24 combinations, wrong-direction input, loading, timed release and a practice hit |
-| [Teacher](tests/teacher.py) | Mission comics, suspicion hold and decay, duster, reputation penalty and retry |
+| [Teacher](tests/teacher.py) | Monty and Meera reactions, mission comics, suspicion hold and decay, duster, reputation penalty and retry |
 | [Progress](tests/mission.py) | Mission win, saved progress and offline Practice after caching |
 
 Each scenario runs with mouse input and an emulated touch viewport. The last three use controlled game state or time to reproduce specific situations. Device testing is still important for frame pacing, audio and browser gestures.

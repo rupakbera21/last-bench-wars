@@ -1,0 +1,7 @@
+public/assets/
+public/icon*.png
+.vercel/
+.env*
+__pycache__/
+*.pyc
+.DS_Store

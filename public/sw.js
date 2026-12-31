@@ -1,4 +1,4 @@
-const version='lbw-11.9-571e1b3e30-logo1-privacy1';
+const version='lbw-11.9-571e1b3e30-logo2-privacy1';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(['/','/privacy.html','/Last-Bench-Wars.svg','/phase17.js?v=119-e1f5b927e0','/icon192.png','/icon512.png','/app.webmanifest',

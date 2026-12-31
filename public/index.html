@@ -456,6 +456,7 @@ function reflectSound(){
  el('wave').setAttribute('d',on?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6')
 }
 function levels18(){
+ if(typeof voice17==="undefined")return
  const home=mode==='home'
  if(roomGain18)roomGain18.gain.setTargetAtTime(silent||document.hidden?0:voice17?.72:home?9:2.8,actx10.currentTime,.045)
  amb.volume=voice17?.055:home?1:.22
@@ -466,7 +467,7 @@ function audioState18(){
  levels18();reflectSound()
 }
 async function startAmbience(){
- if(manual||silent||document.hidden)return
+ if(manual||silent||document.hidden||typeof clip18!=="function")return
  const AC=window.AudioContext||window.webkitAudioContext
  if(!actx10&&AC){
   try{
@@ -502,6 +503,7 @@ function unmute(homeControl=false){
  audioState18()
 }
 function firstInput(e){
+ if(typeof clip18!=="function")return
  if(silent||e.target.closest?.('#sound')||e.code==='KeyM')return
  if(!musicOK||actx10&&actx10.state!=='running')startAmbience()
  mix17()
@@ -579,7 +581,13 @@ async function requireWeb(keys,action,extra=null){
  }
  curtain.hidden=true;webBusy=false;action()
 }
-const fullReady=Promise.all([getWeb('boot','high'),getWeb('actors','high'),loaded11($('#classroom img')),loaded11($('.logo'))])
+// Media can finish before the external dialogue script on a warm cache.
+let checkVoiceReady119
+const voiceReady119=new Promise((resolve,reject)=>{
+ checkVoiceReady119=()=>typeof clip18==="function"&&typeof voice17!=="undefined"&&typeof warm119!=="undefined"
+  ?resolve():reject(new Error("Dialogue script unavailable"))
+})
+const fullReady=Promise.all([voiceReady119,getWeb('boot','high'),getWeb('actors','high'),loaded11($('#classroom img')),loaded11($('.logo'))])
 requireWeb([],()=>{updateGuest7();painted=true;startClock=performance.now();startAmbience()},fullReady)
 
 // Only the opening poses block the first usable menu. Retain the last complete
@@ -2761,6 +2769,7 @@ function pin11(i){
 }
 
 </script><script src='/phase17.js?v=119-571e1b3e30'></script><script>
+checkVoiceReady119()
 function tick(now){
  if(!manual&&!webBusy){
  if(mode==='home')paintMenu(v.currentTime)

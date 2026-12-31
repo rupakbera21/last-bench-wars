@@ -8,6 +8,10 @@ wait("caches.keys().then(keys=>keys.some(k=>k.endsWith('privacy1')))")
 digest=hashlib.sha256(Path('../public/privacy.html').read_bytes()).hexdigest()
 def check_policy(page,lang):
  page.wait_for_selector('#'+lang+' h1',state='visible')
+ logo=page.locator("article:visible img.brand")
+ logo.evaluate("img => img.decode()")
+ assert logo.get_attribute("alt")==("Last Bench Wars" if lang=="en" else "लास्ट बेंच वॉर्स")
+ assert logo.evaluate("img=>img.naturalWidth>0 && img.width>=120")
  assert page.locator('article:visible').count()==1
  assert page.locator('article:visible a[href="mailto:workwithrupak@gmail.com"]').count()==1
  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

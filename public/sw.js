@@ -1,7 +1,7 @@
-const version='lbw-11.9-571e1b3e30-privacy1';
+const version='lbw-11.9-571e1b3e30-logo1-privacy1';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
- await cache.addAll(['/','/privacy.html','/phase17.js?v=119-e1f5b927e0','/icon192.png','/icon512.png','/app.webmanifest',
+ await cache.addAll(['/','/privacy.html','/Last-Bench-Wars.svg','/phase17.js?v=119-e1f5b927e0','/icon192.png','/icon512.png','/app.webmanifest',
   '/assets/media4-a9bdddb17.webp','/assets/media3-295fbf479.webp',
   '/assets/boot-5d93151c3e.bin','/assets/actors0-1904536ae.bin','/assets/actors1-3c74c87af.bin',
   '/assets/media1-875cf0cec.ttf','/assets/media2-be39042bf.ttf'])
@@ -17,7 +17,7 @@ self.addEventListener('fetch',e=>{
  const policy=u.pathname==='/privacy.html'
  const nav=r.mode==='navigate'&&['/','/index.html'].includes(u.pathname)
  if(nav)e.waitUntil(caches.delete('lbw-11.9-chintu-monty-meera1'))
- if(!policy&&!nav&&!/^\/(assets\/|phase17.js|icon\d+.png|app.webmanifest)/.test(u.pathname))return
+ if(!policy&&!nav&&!/^\/(assets\/|phase17.js|icon\d+.png|Last-Bench-Wars[.]svg|app.webmanifest)/.test(u.pathname))return
  e.respondWith((async()=>{
   const cache=await caches.open(version),key=nav?'/':policy?'/privacy.html':r
   const saved=await cache.match(key)

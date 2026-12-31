@@ -395,13 +395,18 @@ function drawPull17(reel,f){
   const x=Math.floor(Math.min(pair[0][1],pair[1][1])),y=Math.floor(Math.min(pair[0][2],pair[1][2]))
   const width=Math.ceil(Math.max(...pair.map(([a,b])=>a.width+b))-x)+1
   const height=Math.ceil(Math.max(...pair.map(([a,b,d])=>a.height+d))-y)+1
+  // Composite at the output pixel density on slower devices. Keep both
+  // source poses aligned and blend with the same fractional animation time.
+  const scale=typeof adaptive119!=='undefined'&&adaptive119.tier?cv.width/1920:1
+  const bw=Math.ceil(width*scale),bh=Math.ceil(height*scale)
   const buf=pullLayer119
-  if(buf.width<width)buf.width=Math.ceil(width/256)*256
-  if(buf.height<height)buf.height=Math.ceil(height/256)*256
+  if(buf.width<bw)buf.width=Math.ceil(bw/256)*256
+  if(buf.height<bh)buf.height=Math.ceil(bh/256)*256
   const ctx=buf.getContext('2d')
+  ctx.setTransform(bw/width,0,0,bh/height,0,0)
   ctx.clearRect(0,0,width,height);ctx.globalCompositeOperation='lighter'
   pair.forEach(([img,u,v],k)=>{ctx.globalAlpha=k?w:1-w;ctx.drawImage(img,u-x,v-y)})
-  c.drawImage(buf,0,0,width,height,x/1.5,y/1.5,width/1.5,height/1.5)
+  c.drawImage(buf,0,0,bw,bh,x/1.5,y/1.5,width/1.5,height/1.5)
  }
 }
 const keys17=[null,['c0','monty119-2'],['kabir119-0','veer119-0'],['c1','zoya119-0'],['c2','sen119-full-0']]

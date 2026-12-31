@@ -1342,7 +1342,7 @@ function sceneLayers18(g){
  const back=document.createElement('canvas'),seats=document.createElement('canvas')
  back.width=seats.width=w;back.height=cv.height;seats.height=Math.ceil(w*940/2304)
  const ctx=back.getContext('2d',{alpha:false})
- ctx.imageSmoothingQuality='high'
+ ctx.imageSmoothingQuality=adaptive119.tier?'low':'high'
  ctx.drawImage(bg,0,0,w,cv.height)
  const row=seats.getContext('2d')
  row.scale(w/2304,w/2304)
@@ -1436,8 +1436,44 @@ function hand5(g){
  }
  if(g.duster)duster(g)
 }
+// Frame pacing controls pixel cost only. Retain the 1280 x 720 game coordinates
+// and leave the simulation, audio clock and input mapping independent of quality.
+const adaptive119={
+ limits:[1600,1024,800,672],tier:0,previous:0,elapsed:0,count:0,slow:0,fast:0,hold:0,
+ reset(){
+  this.previous=this.elapsed=this.count=this.slow=this.fast=0
+ },
+ sample(now){
+  const dt=now-this.previous
+  if(!this.previous||dt<=0||dt>500){this.reset();this.previous=now;return}
+  this.previous=now
+  this.hold=Math.max(0,this.hold-dt)
+  // One asset decode or a delayed event must not force a downgrade.
+  this.elapsed+=Math.min(120,dt)
+  this.count++
+  if(dt>41)this.slow++
+  if(this.elapsed<450||this.count<4)return
+  const mean=this.elapsed/this.count
+  const struggling=mean>35&&this.slow>=3
+  if(struggling&&this.tier<this.limits.length-1){
+   this.tier=Math.min(this.limits.length-1,this.tier+(mean>55?2:1))
+   this.hold=4000
+   this.fast=0
+  }else{
+   this.fast=mean<20&&!this.slow?this.fast+this.elapsed:0
+   // Require sustained headroom before restoring one level at a time.
+   if(this.tier&&this.fast>=6000&&!this.hold){
+    this.tier--;this.fast=0;this.hold=6000
+   }
+  }
+  this.elapsed=this.count=this.slow=0
+ }
+}
+document.addEventListener('visibilitychange',()=>adaptive119.reset())
+window.addEventListener('resize',()=>adaptive119.reset())
 function draw5(g){
- const desired=16*Math.round(cap(Math.min(innerWidth,innerHeight*16/9)*devicePixelRatio,1024,1600)/16)
+ const native=16*Math.round(cap(Math.min(innerWidth,innerHeight*16/9)*devicePixelRatio,1024,1600)/16)
+ const desired=Math.min(native,adaptive119.limits[adaptive119.tier])
  if(cv.width!==desired){cv.width=desired;cv.height=desired*9/16}
  c.imageSmoothingEnabled=true
  c.imageSmoothingQuality='low'
@@ -1752,9 +1788,9 @@ function paint5(){
  draw5(g);if(g.result){if(!g.done){hush17();results5(g);celebrate17(g)}}else sound5(g)
 }
 function advanceShot(){
- if(webBusy||!game||!ready5||game.paused||game.done)return
+ if(webBusy||!game||!ready5||game.paused||game.done){adaptive119.reset();return}
  let now=performance.now(),dt=Math.min(.22,(now-last5)/1000);last5=now
- if(!document.hidden){pump5(game,dt);paint5()}
+ if(!document.hidden){adaptive119.sample(now);pump5(game,dt);paint5()}
 }
 document.addEventListener('visibilitychange',()=>{last5=performance.now()})
 function home(){hideTools7();updateGuest7();shot.playbackRate=1;game=null;grab=null;report.hidden=true;gotoMode('home');closeMenu();el('flash').style.opacity=0}
@@ -2023,7 +2059,7 @@ function beginFP(type='tutorial',boost=0){
  }
  if(type!=='tutorial')g.style=preferred7<=unlocked7()?preferred7:0
  pack9(g);if(type!=='tutorial')g.quiet=!!school11.worn[3];if(type==="school")setup11(g);el("back").textContent=t("रुको","Pause");g.credit=style=>master7(g,style)
- last5=performance.now();activeSound='';grab=null;voiceEnd=0
+ adaptive119.reset();last5=performance.now();activeSound='';grab=null;voiceEnd=0
  if(!g.live)requestAnimationFrame(()=>{
   if(game!==g||g.paused||!g.active||g.lastCue17)return
   if(g.item<2)speakCue(0)
@@ -2768,7 +2804,7 @@ function pin11(i){
  return '<svg viewBox="0 0 76 76" fill="none" stroke="#142443" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+art[i]+'</svg>'
 }
 
-</script><script src='/phase17.js?v=119-571e1b3e30'></script><script>
+</script><script src='/phase17.js?v=119-e1f5b927e0'></script><script>
 checkVoiceReady119()
 function tick(now){
  if(!manual&&!webBusy){
